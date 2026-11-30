@@ -26,16 +26,20 @@ const CONFIG = {
     size and note. Optional: badge ("New", "Last one") shows on the card.
    Category must be one of: Dresses, Tops, Bottoms, Outerwear, Accessories. */
 const PRODUCTS = [
-    { id: 1,  name: "Wrap midi dress",    category: "Dresses",     price: 3800, color: "#7b2d4f", size: "S to L",     note: "Soft crepe, ties at the waist", badge: "New" },
-    { id: 2,  name: "Linen shirt dress",  category: "Dresses",     price: 4200, color: "#9db4a0", size: "M to XL",    note: "Breathable and lightly washed" },
-    { id: 3,  name: "Silk-feel blouse",   category: "Tops",        price: 2200, color: "#e8b4bc", size: "S to L",     note: "Loose fit, covered buttons" },
-    { id: 4,  name: "Ribbed knit top",    category: "Tops",        price: 1500, color: "#5b1f3a", size: "XS to M",    note: "Stretchy cotton blend" },
-    { id: 5,  name: "High-waist trousers", category: "Bottoms",    price: 3100, color: "#3d3a4b", size: "28 to 36",   note: "Pleated front, side pockets" },
-    { id: 6,  name: "Pleated midi skirt", category: "Bottoms",     price: 2600, color: "#b88a44", size: "S to L",     note: "Moves well, lined", badge: "Last one" },
-    { id: 7,  name: "Camel trench coat",  category: "Outerwear",   price: 7800, color: "#c19a6b", size: "M to L",     note: "Water-resistant, belted" },
-    { id: 8,  name: "Cropped denim jacket", category: "Outerwear", price: 4500, color: "#5f7a99", size: "S to XL",    note: "Heavy denim, brass buttons" },
-    { id: 9,  name: "Leather tote",       category: "Accessories", price: 5200, color: "#6b3a2a", size: "One size",   note: "Fits a 14-inch laptop" },
-    { id: 10, name: "Silk head scarf",    category: "Accessories", price: 900,  color: "#d9808f", size: "One size",   note: "90 cm square, hand rolled edges", badge: "New" }
+    { id: 1,  name: "Tote Bags",    category: "Bags",     price: 680, image: "", size: "S to L",     note: "Mostly good for women", badge: "New" },
+    { id: 2,  name: "Two piece",  category: "Troouser",     price: 700, color: "#9db4a0", size: "M to XL",    note: "They are soft" },
+    { id: 3,  name: "Water Bottles",   category: "Bottles",        price: 750, color: "#e8b4bc", size: "S to L",     note: "Cna keep both hot and cold water" },
+    { id: 4,  name: "Two piece Short",    category: "Short",        price: 680, color: "#5b1f3a", size: "XS to M",    note: "Stretchy cotton blend" },
+    { id: 5,  name: "Ladies Slide", category: "Shoes",    price: 210, color: "#3d3a4b", size: "28 to 36",   note: "" },
+    { id: 6,  name: "Shoes", category: "Shoes",     price: 700, color: "#b88a44", size: "S ",     note: "Moves well, lined", badge: "Last one" },
+    { id: 7,  name: "leather bags",  category: "Bags",   price: 680, color: "#c19a6b", size:    "All types",     note: "Water-resistant, belted" },
+    { id: 8,  name: "Dolly Shoes", category: "Shoes", price: 320, color: "#5f7a99", size: "S to XL",    note: "Heavy denim, brass buttons" },
+    { id: 9,  name: "Leather tote",       category: "Accessories", price: 800, color: "#6b3a2a", size: "All sizes",   note: "Fits a 14-inch laptop" },
+    { id: 10, name: "S",    category: "Bottles", price: 750,  color: "#d9808f", size: "All types",   note: "90 cm square, hand rolled edges", badge: "New" },
+    { id: 10, name: "Stanley mags",    category: "Bottles", price: 750,  color: "#d9808f", size: "All types",   note: "90 cm square, hand rolled edges", badge: "New" }
+    
+    
+    
 ];
 
 const CATEGORIES = ["Dresses", "Tops", "Bottoms", "Outerwear", "Accessories"];
@@ -59,11 +63,11 @@ const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
 /* Simple garment drawings, so the shop works before you have real photos.
    Replace these with <img> tags once you add photos to an images/ folder. */
 const SHAPES = {
-    Dresses:     '<path d="M38 18 L50 26 L62 18 L68 38 L60 46 L76 112 L24 112 L40 46 L32 38 Z"/>',
-    Tops:        '<path d="M32 22 L50 30 L68 22 L90 44 L78 54 L68 48 L68 108 L32 108 L32 48 L22 54 L10 44 Z"/>',
-    Bottoms:     '<path d="M30 20 H70 L78 112 H56 L50 52 L44 112 H22 Z"/>',
-    Outerwear:   '<path d="M30 20 L50 28 L70 20 L92 48 L82 60 L72 54 L72 112 L28 112 L28 54 L18 60 L8 48 Z"/><path d="M50 28 V112" stroke="rgba(0,0,0,.25)" stroke-width="1.5" fill="none"/>',
-    Accessories: '<path d="M26 52 H74 L80 112 H20 Z"/><path d="M38 52 C38 24 62 24 62 52" stroke="currentColor" stroke-width="3" fill="none"/>'
+    Bags:     '<path d="M38 18 L50 26 L62 18 L68 38 L60 46 L76 112 L24 112 L40 46 L32 38 Z"/>',
+    Trouser:        '<path d="M32 22 L50 30 L68 22 L90 44 L78 54 L68 48 L68 108 L32 108 L32 48 L22 54 L10 44 Z"/>',
+    Bottle:     '<path d="M30 20 H70 L78 112 H56 L50 52 L44 112 H22 Z"/>',
+    Short:   '<path d="M30 20 L50 28 L70 20 L92 48 L82 60 L72 54 L72 112 L28 112 L28 54 L18 60 L8 48 Z"/><path d="M50 28 V112" stroke="rgba(0,0,0,.25)" stroke-width="1.5" fill="none"/>',
+    Shoes: '<path d="M26 52 H74 L80 112 H20 Z"/><path d="M38 52 C38 24 62 24 62 52" stroke="currentColor" stroke-width="3" fill="none"/>'
 };
 
 function garmentSVG(product) {
